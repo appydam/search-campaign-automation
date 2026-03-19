@@ -1,0 +1,8 @@
+# Google Ads API Python Client
+google-ads>=22.1.0
+
+# YAML configuration parsing
+pyyaml>=6.0
+
+# Optional: For enhanced error handling
+protobuf>=4.21.0

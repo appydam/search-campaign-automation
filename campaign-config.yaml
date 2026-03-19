@@ -1,0 +1,219 @@
+# Search Campaign Configuration Template
+# Fill in your product/service details and targeting preferences
+
+# ===== CAMPAIGN BASICS =====
+campaign:
+  name: "Search Campaign - Product Launch"
+  status: "PAUSED"  # Start paused for review before activation
+  budget:
+    amount_micros: 50000000  # $50/day (in micros: multiply by 1,000,000)
+    delivery_method: "STANDARD"  # STANDARD or ACCELERATED
+  
+  # Campaign dates (optional - leave null for open-ended)
+  start_date: "2024-04-01"  # YYYY-MM-DD
+  end_date: null
+
+# ===== AD GROUPS =====
+ad_groups:
+  - name: "Product Core Terms"
+    cpc_bid_micros: 2500000  # $2.50 max CPC (in micros)
+    status: "ENABLED"
+    
+    keywords:
+      # Exact match keywords (highest intent)
+      - text: "buy premium t-shirt"
+        match_type: "EXACT"
+      - text: "premium cotton tshirt online"
+        match_type: "EXACT"
+      
+      # Phrase match keywords (medium intent)
+      - text: "premium t-shirt"
+        match_type: "PHRASE"
+      - text: "cotton t-shirt"
+        match_type: "PHRASE"
+      
+      # Broad match keywords (discovery)
+      - text: "quality tshirt"
+        match_type: "BROAD"
+
+    # Negative keywords (exclude unwanted searches)
+    negative_keywords:
+      - text: "free"
+        match_type: "EXACT"
+      - text: "cheap"
+        match_type: "PHRASE"
+      - text: "used"
+        match_type: "PHRASE"
+
+  - name: "Brand Terms"
+    cpc_bid_micros: 1500000  # $1.50 max CPC
+    status: "ENABLED"
+    
+    keywords:
+      - text: "your brand name tshirt"
+        match_type: "EXACT"
+      - text: "your brand name"
+        match_type: "PHRASE"
+    
+    negative_keywords: []
+
+# ===== AD CREATIVE =====
+ads:
+  responsive_search_ads:
+    - ad_group: "Product Core Terms"
+      headlines:
+        # Provide 3-15 headlines (max 30 chars each)
+        - "Premium Cotton T-Shirts"
+        - "Shop Quality Tees"
+        - "Free Shipping Over $50"
+        - "Made in USA"
+        - "Soft & Durable Tees"
+        - "Buy Premium Apparel"
+        - "Limited Time Offer"
+        - "Shop Now & Save"
+      
+      descriptions:
+        # Provide 2-4 descriptions (max 90 chars each)
+        - "100% premium cotton tees. Ultra-soft, breathable, and made to last. Shop now!"
+        - "Discover our collection of premium t-shirts. Free shipping on orders over $50."
+        - "Elevate your wardrobe with quality tees. Available in multiple sizes & colors."
+      
+      path1: "Tshirts"  # URL path1 (max 15 chars)
+      path2: "Shop"     # URL path2 (max 15 chars)
+      
+      final_url: "https://yourdomain.com/shop/tshirts"
+
+    - ad_group: "Brand Terms"
+      headlines:
+        - "Official Brand Store"
+        - "Shop [Brand] Tees"
+        - "Authentic Apparel"
+        - "New Collection Out"
+        - "Free Returns"
+      
+      descriptions:
+        - "Shop authentic [Brand] t-shirts. Premium quality guaranteed."
+        - "Official store. Free shipping & returns on all orders."
+      
+      path1: "Brand"
+      path2: "Official"
+      
+      final_url: "https://yourdomain.com"
+
+# ===== TARGETING =====
+targeting:
+  # Geographic targeting
+  locations:
+    - country_code: "US"  # United States
+      include: true
+    # Add more locations:
+    # - country_code: "CA"  # Canada
+    # - country_code: "GB"  # United Kingdom
+    
+    # Exclude specific areas (optional)
+    # - location_id: 1023191  # New York (use location ID)
+    #   include: false
+
+  # Language targeting
+  languages:
+    - "en"  # English
+    # - "es"  # Spanish
+
+  # Device targeting (optional - all devices by default)
+  devices:
+    mobile_bid_modifier: 0.0    # 0% = no adjustment
+    tablet_bid_modifier: 0.0
+    desktop_bid_modifier: 0.0
+
+  # Audience targeting (optional)
+  audiences:
+    observation: []  # Add audience IDs for observation (no targeting, just data collection)
+    targeting: []    # Add audience IDs for targeting (limit reach to these audiences)
+
+  # Demographic targeting (optional)
+  demographics:
+    age_ranges: []     # "18-24", "25-34", "35-44", "45-54", "55-64", "65+"
+    genders: []        # "MALE", "FEMALE", "UNDETERMINED"
+    parental_status: [] # "PARENT", "NOT_A_PARENT", "UNDETERMINED"
+    household_income: [] # "TOP_10_PERCENT", "UPPER_50_PERCENT", "LOWER_50_PERCENT"
+
+# ===== BIDDING & OPTIMIZATION =====
+bidding:
+  strategy: "MANUAL_CPC"  # Options: MANUAL_CPC, TARGET_CPA, MAXIMIZE_CONVERSIONS, TARGET_ROAS
+  
+  # If using automated bidding:
+  # target_cpa_micros: 25000000  # $25 target cost-per-acquisition
+  # target_roas: 4.0  # 400% target return on ad spend
+
+  # Enhanced CPC (optional with MANUAL_CPC)
+  enhanced_cpc_enabled: true
+
+# ===== CONVERSION TRACKING =====
+conversions:
+  primary_conversion: "Purchase"  # Primary conversion goal
+  
+  # Conversion actions (optional - add specific conversion action IDs)
+  conversion_actions: []
+  
+  # Conversion settings
+  optimize_for_conversions: true
+
+# ===== AD EXTENSIONS =====
+extensions:
+  sitelinks:
+    - text: "About Us"
+      url: "https://yourdomain.com/about"
+      description1: "Learn our story"
+      description2: "Quality since 2020"
+    
+    - text: "Shipping Info"
+      url: "https://yourdomain.com/shipping"
+      description1: "Free over $50"
+      description2: "Fast delivery"
+    
+    - text: "Size Guide"
+      url: "https://yourdomain.com/size-guide"
+      description1: "Find your fit"
+      description2: "Easy returns"
+
+  callouts:
+    - "Free Shipping Over $50"
+    - "30-Day Returns"
+    - "Made in USA"
+    - "Premium Quality"
+
+  structured_snippets:
+    header: "Styles"  # Options: Brands, Types, Styles, Models, etc.
+    values:
+      - "Crew Neck"
+      - "V-Neck"
+      - "Long Sleeve"
+      - "Graphic Tees"
+
+  # Call extension (optional)
+  call:
+    phone_number: "+1-800-555-0123"
+    country_code: "US"
+    call_only: false
+
+# ===== ADVANCED SETTINGS =====
+advanced:
+  # Ad rotation
+  ad_rotation: "OPTIMIZE"  # OPTIMIZE (recommended) or ROTATE_INDEFINITELY
+  
+  # URL options
+  tracking_template: null  # Add UTM tracking template if needed
+  final_url_suffix: null   # Add universal parameters
+  
+  # Campaign-level negative keywords
+  campaign_negative_keywords:
+    - text: "free shipping code"
+      match_type: "PHRASE"
+    - text: "coupon"
+      match_type: "BROAD"
+
+# ===== NOTES =====
+# This template supports Google Ads API v14+ format
+# All monetary values in micros (multiply dollars by 1,000,000)
+# Match types: EXACT, PHRASE, BROAD
+# Statuses: ENABLED, PAUSED, REMOVED
